@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Эффекты по жестам руки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <h1>Эффекты по жестам руки</h1>
+          <p class="subtitle">Эффекты на живом видео запускаются жестами руки</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startButton" class="button button-primary" type="button">Включить камеру</button>
+        <button id="stopButton" class="button button-secondary" type="button" disabled>Остановить</button>
+        <label class="toggle" for="showLandmarks" title="Точки, метки и счётчики — выключите для финального показа">
+          <input id="showLandmarks" type="checkbox" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Показать разметку</span>
+        </label>
+        <button id="helpButton" class="button button-help" type="button" aria-expanded="false" aria-controls="gestureHelp">Жесты</button>
+      </div>
+
+      <div id="gestureHelp" class="help-panel" role="dialog" aria-label="Жесты и эффекты" hidden>
+        <div class="help-head">
+          <h2>Жесты и эффекты</h2>
+          <button id="helpClose" class="help-close" type="button" aria-label="Закрыть подсказку">×</button>
+        </div>
+        <ul class="gesture-list">
+          <li><b>Открытая ладонь</b><span>Снег после 0,5 с покоя; быстрый взмах — золотой салют на весь экран</span></li>
+          <li><b>Сжатый кулак</b><span>Сразу стереть все эффекты</span></li>
+          <li><b>Указательный вверх</b><span>Золотой светящийся след за пальцем</span></li>
+          <li><b>Большой палец вверх</b><span>Тёплый «факел» — искры до верха экрана</span></li>
+          <li><b>Большой палец вниз</b><span>Прохладный «дождь» — струи до низа экрана</span></li>
+          <li><b>Знак победы</b><span>Разноцветное конфетти</span></li>
+          <li><b>Я тебя люблю</b><span>Три розовых сердца, которые вырастают на экране</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="status-item">
+        <span class="status-label">Состояние</span>
+        <span id="statusText" class="status-value">Камера выключена</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Загрузка</span>
+        <span id="loadText" class="status-value">Не загружена</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Жест</span>
+        <span id="gestureName" class="status-value">—</span>
+        <span class="volley-badge">залпов: <b id="volleyCount">0</b></span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Оценка</span>
+        <span id="gestureScore" class="status-value">—</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Снег</span>
+        <span id="snowText" class="status-value">Нет</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Вспышки</span>
+        <span id="burstCount" class="status-value">0</span>
+      </div>
+      <p id="errorText" class="error-text" role="alert" hidden></p>
+    </section>
+
+    <section class="viewport" id="viewport">
+      <div class="stage" id="stage">
+        <video id="video" muted playsinline autoplay aria-label="Видеопоток с веб-камеры"></video>
+        <canvas id="effects" aria-hidden="true"></canvas>
+        <div class="placeholder" id="placeholder">
+          <div class="placeholder-icon" aria-hidden="true">◉</div>
+          <p>Камера выключена</p>
+          <span>Нажмите «Включить камеру», чтобы увидеть видео</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hints">
+      <span>Нажмите <b>«Жесты»</b> в шапке, чтобы открыть список жестов и эффектов</span>
+      <span>Модель MediaPipe обрабатывает кадры в этом браузере и никуда не отправляет их</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
